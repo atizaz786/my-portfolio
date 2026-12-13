@@ -132,7 +132,7 @@ const EducationCard = ({ education }) => {
     return (
         <Card>
             <Top>
-                {education.img && <Image src={education.img} />}
+                {education.img && <Image src={education.img} alt={`${education.school} logo`} />}
                 <Body>
                     <Name>{education.school}</Name>
                     <Degree>{education.degree}</Degree>

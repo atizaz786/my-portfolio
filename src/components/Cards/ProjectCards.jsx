@@ -125,10 +125,10 @@ const Avatar = styled.img`
 const ProjectCards = ({project,setOpenModal}) => {
     return (
         <Card onClick={() => setOpenModal({state: true, project: project})}>
-            <Image src={project.image}/>
+            <Image src={project.image} alt={`${project.title} project preview`} />
             <Tags>
                 {project.tags?.map((tag, index) => (
-                <Tag>{tag}</Tag>
+                <Tag key={`${project.id}-${tag}-${index}`}>{tag}</Tag>
                 ))}
             </Tags>
             <Details>
@@ -137,8 +137,8 @@ const ProjectCards = ({project,setOpenModal}) => {
                 <Description>{project.description}</Description>
             </Details>
             <Members>
-                {project.member?.map((member) => (
-                    <Avatar src={member.img}/>
+                {project.member?.map((member, index) => (
+                    <Avatar key={member.github || member.name || index} src={member.img} alt={`Team member ${member.name}`} />
                 ))}
             </Members>
             {/* <Button>View Project</Button> */}

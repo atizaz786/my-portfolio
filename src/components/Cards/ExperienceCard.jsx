@@ -148,7 +148,7 @@ const ExperienceCard = ({ experience }) => {
     return (
         <Card>
             <Top>
-                {experience.img && <Image src={experience.img} />}
+                {experience.img && <Image src={experience.img} alt={`${experience.company} logo`} />}
                 <Body>
                     <Role>{experience.role}</Role>
                     <Company>{experience.company}</Company>
@@ -166,8 +166,8 @@ const ExperienceCard = ({ experience }) => {
                         <Skills>
                             <b>Skills:</b>
                             <ItemWrapper>
-                                {experience?.skills?.map((skill, index) => (
-                                    <Skill>• {skill}</Skill>
+                                {experience?.skills?.map((skill) => (
+                                    <Skill key={skill}>• {skill}</Skill>
                                 ))}
                             </ItemWrapper>
                         </Skills>
@@ -175,8 +175,8 @@ const ExperienceCard = ({ experience }) => {
                 }
             </Description>
             {experience.doc &&
-                <a href={experience.doc} target="new">
-                    <Document src={experience.doc} />
+                <a href={experience.doc} target="_blank" rel="noopener noreferrer">
+                    <Document src={experience.doc} alt={`Supporting document for ${experience.role}`} />
                 </a>
             }
         </Card>
