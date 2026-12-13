@@ -226,8 +226,8 @@ const index = ({ openModal, setOpenModal }) => {
                         </>
                     )}
                     <ButtonGroup>
-                        <Button dull href={project?.github} target='new'>View Code</Button>
-                        <Button href={project?.webapp} target='new'>View Live App</Button>
+                        {project?.github && <Button dull href={project.github} target='new'>View Code</Button>}
+                        {project?.webapp?.startsWith('http') && !project.webapp.includes('example.com') && <Button href={project.webapp} target='new'>View Live App</Button>}
                     </ButtonGroup>
                 </Wrapper>
             </Container>
