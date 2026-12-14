@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { Snackbar } from "@mui/material";
 
@@ -133,18 +133,32 @@ const ContactButton = styled.input`
 
 const Contact = () => {
   //hooks
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [notification, setNotification] = useState("Email sent successfully!");
+  const [isSending, setIsSending] = useState(false);
   const form = useRef();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // emailjs.sendForm('service_tox7kqs', 'template_nv7k7mj', form.current, 'SybVGsYS52j2TfLbi')
-    //   .then((result) => {
-    //     setOpen(true);
-    //     form.current.reset();
-    //   }, (error) => {
-    //     console.log(error.text);
-    //   });
+    setIsSending(true);
+
+    try {
+      await emailjs.sendForm(
+        "service_tox7kqs",
+        "template_nv7k7mj",
+        form.current,
+        "SybVGsYS52j2TfLbi"
+      );
+      setNotification("Email sent successfully!");
+      setOpen(true);
+      form.current?.reset();
+    } catch (error) {
+      console.error("Unable to send contact form:", error);
+      setNotification("Your message could not be sent. Please email me directly.");
+      setOpen(true);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -156,18 +170,17 @@ const Contact = () => {
         </Desc>
         <ContactForm ref={form} onSubmit={handleSubmit}>
           <ContactTitle>Email Me 🚀</ContactTitle>
-          <ContactInput placeholder="Your Email" name="from_email" />
-          <ContactInput placeholder="Your Name" name="from_name" />
-          <ContactInput placeholder="Subject" name="subject" />
-          <ContactInputMessage placeholder="Message" rows="4" name="message" />
-          <ContactButton type="submit" value="Send" />
+          <ContactInput type="email" placeholder="Your Email" name="from_email" autoComplete="email" required />
+          <ContactInput placeholder="Your Name" name="from_name" autoComplete="name" required />
+          <ContactInput placeholder="Subject" name="subject" required />
+          <ContactInputMessage placeholder="Message" rows="4" name="message" required />
+          <ContactButton type="submit" value={isSending ? "Sending..." : "Send"} disabled={isSending} />
         </ContactForm>
         <Snackbar
           open={open}
           autoHideDuration={6000}
           onClose={() => setOpen(false)}
-          message="Email sent successfully!"
-          severity="success"
+          message={notification}
         />
       </Wrapper>
     </Container>
